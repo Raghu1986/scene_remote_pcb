@@ -10,18 +10,20 @@ BT1 positive connects through removable JP1 to VCC3, the 3V3 pin of U1. BT1 nega
 
 The [ESP32-H2 recommended range](https://documentation.espressif.com/esp32-h2_datasheet_en.pdf) starts at 3.0 V. The nominal cell voltage is already at this limit. C1 reduces brief voltage dips but cannot restore a depleted cell voltage. With a 100 mA net discharge, 2200 uF drops about 45 mV per millisecond before ESR losses. Test with a current-limited cell simulator first. Check capacitor inrush and leakage, backfeed through the onboard regulator, cold startup, commissioning and radio bursts at U1. No battery life or reliable operation is established.
 
-## Rev D assembly
+## Rev E assembly
 
 Mount the headerless [Waveshare ESP32-H2-Zero](https://docs.waveshare.com/ESP32-H2-Zero) on the front with USB-C at the top. Provide enclosure access for RST and BOOT and a window for the onboard RGB LED. GPIO8 and GPIO9 stay on the module. SW1 through SW6 retain the original firmware mapping. Check LED current and brightness under load.
 
 The front and rear GND regions are stitched together. Preserve the antenna opening on both layers from x 16 to 28 mm and y 18.7 to 29 mm measured from the upper left in front view. Test radio range in the enclosure. Earlier SMD-front.png and SMD-back.png show Rev B only.
 
-All carrier lands are SMD. Match the selected parts to the provisional footprints before ordering, especially BT1 (two isolated terminals on 28 mm centers), SW1 through SW6 (two terminals on 5.08 mm centers), JP1 (removable link on 2.54 mm centers). Confirm capacitor height, polarity, ESR and leakage. Run verify_smd.py for the SMD variant.
+All carrier lands are SMD. Match the selected parts to the provisional footprints before ordering, especially BT1 (two isolated terminals on 28 mm centers), and JP1 (removable link on 2.54 mm centers). Confirm capacitor height, polarity, ESR and leakage. Run verify_smd.py for the SMD variant.
 
 Button row centers are 34, 56 and 78 mm down from the top edge, 2 mm lower than Rev C. Board dimensions remain 44 x 96 mm.
 
-C1 uses [Vishay 592D228X06R3X2T20H](https://www.vishay.com/docs/40004/592d.pdf), case X, 2 mm maximum height. Its two 3 x 7.9 mm lands have a 9.2 mm gap. The right pad is positive. Check leakage at operating voltage and inrush before relying on battery life. C2 is a 100 nF 0603 ceramic, X7R 10 V, near 3V3. Verify the required bulk capacitance under actual radio loads.
+C1 uses [Vishay 592D228X06R3X2T20H](https://www.vishay.com/docs/40004/592d.pdf), case X, 2 mm maximum height. Its two 3 x 7.9 mm lands have a 9.2 mm gap. C1 is on the rear above BT1. With USB up, the positive pad is on the left when viewed from the rear. Check leakage at operating voltage and inrush before relying on battery life. C2 is a 100 nF 0603 ceramic, X7R 10 V, near 3V3. Verify the required bulk capacitance under actual radio loads.
 
-## Rev D assembled previews
+SW1 through SW6 use [Omron B3S-1000](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3s.pdf), 6 x 6.6 mm, 4.3 mm nominal height. The footprint rotates the data sheet top view clockwise 90 degrees. The two left lands correspond to terminals 1 and 2 (GPIO), the right lands to 3 and 4 (ground). EasyEDA uses two logical pins with two physical lands each. Check plunger clearance and C1 clearance during cell replacement.
+
+## Historical Rev D assembled previews
 
 [Front](SMD-RevD-assembled-front.png) and [back](SMD-RevD-assembled-back.png) were exported from EasyEDA Pro. The 11 placements and installed cell use simplified board-level 3D bodies. These are fixed in position and do not move with footprints. Update assembly_preview.py coordinates if the layout changes and regenerate with the project closed. Confirm actual part dimensions and enclosure fit before manufacture.

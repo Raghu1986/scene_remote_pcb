@@ -21,9 +21,17 @@ assert set(parts)==set(expected),parts
 for ref,values in expected.items():
  for n,v in enumerate(values,1):assert nets[parts[ref],n]==v,(ref,n,v)
 assert len(nets)==38
+pads=[(json.loads(i),b['padNet']) for t,i,b in rows if t=='PAD_NET']
+assert len(pads)==50
+for n in range(1,7):
+ ref=parts['SW'+str(n)]
+ for num in (1,2):
+  contact=[net for (_,r,p,_),net in pads if r==ref and int(p)==num]
+  assert contact==[nets[ref,num]]*2
+assert any(t=='COMPONENT' and i==parts['C1'] and b['layerId']==2 and b['angle']==0 for t,i,b in rows)
 assert any(t=='COMPONENT' and i==parts['U1'] and b['layerId']==1 and b['angle']==0 for t,i,b in rows)
 pours={i:b for t,i,b in rows if t=='POUR'}
 assert {b['layerId'] for b in pours.values()}=={1,2}
 assert all(b['netName']=='GND' for b in pours.values())
 assert {json.loads(i)[1] for t,i,b in rows if t=='POURED' and b['pourFill']}==set(pours)
-print('SMD pad checks passed',len(parts),'components',len(nets),'pins')
+print('SMD pad checks passed',len(parts),'components',len(pads),'pads')

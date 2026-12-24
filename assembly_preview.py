@@ -1,4 +1,4 @@
-"""Rev D native EasyEDA preview solids. Close EasyEDA before regenerating."""
+"""Rev E native EasyEDA preview solids. Close EasyEDA before regenerating."""
 from pathlib import Path
 import json
 p=Path(__file__).parent/'AARNA-v8-SMD/pcb/pcb.epcb2'
@@ -19,13 +19,13 @@ metal='c2c6c9'; dark='242830'; gold='e8b954'; ivory='fff4de'
 # SW1 to SW6
 for y in (34,56,78):
  for x in (12,32):
-  box(x,y,6.3,1.65,0,.25,metal)
-  box(x,y,4.6,4.6,.24,1.35,dark,.3)
-  box(x,y,4.5,4.5,1.59,.24,metal,.35)
-  for dx in (-1.68,1.68):
-   for dy in (-1.68,1.68):disc(x+dx,y+dy,.23,1.83,.12,dark)
-  disc(x,y,1.6,1.83,.17,'53545a')
-  disc(x,y,1.4,2,1.45,'171920')
+  for dx in (-2.25,2.25):box(x+dx,y,.7,9,0,.25,metal)
+  box(x,y,6.6,6,.24,2.86,dark,.3)
+  box(x,y,6.4,5.9,3.1,.3,metal,.35)
+  for dx in (-2.27,2.27):
+   for dy in (-2.27,2.27):disc(x+dx,y+dy,.23,3.4,.12,dark)
+  disc(x,y,1.85,3.4,.17,'53545a')
+  disc(x,y,1.65,3.57,.73,'171920')
 # U1
 box(22,12.7,18,23.5,.08,1.12,'124a83',.3)
 for x in (13.45,30.55):
@@ -54,8 +54,10 @@ for x in (16.7,27.3):
 box(22,23.35,6.4,1.9,1.2,1.03,ivory)
 box(22,23.35,3.6,1.92,2.23,.04,'99372a')
 # C1, C2, JP1
+layer=55
 box(21.7,44,14.5,7.37,.08,1.92,'393c42',.4)
 box(27.3,44,.85,7,2,.04,ivory)
+layer=54
 box(8.7,7.62,1.6,.8,0,.76,metal)
 box(8.7,7.62,1,.81,.02,.78,'ba905b')
 box(21.27,51,3.9,1.64,0,.45,metal)
