@@ -36,6 +36,19 @@ assert all(b['netName']=='GND' for b in pours.values())
 assert {json.loads(i)[1] for t,i,b in rows if t=='POURED' and b['pourFill']}==set(pours)
 print('SMD pad checks passed',len(parts),'components',len(pads),'pads')
 
-pegs=[b for t,i,b in rows if t=='PAD' and not b['num']]
+pegs=[b for t,i,b in rows if t=='PAD' and b['hole']]
 assert len(pegs)==2
 assert all(not b['plated'] and abs(b['hole']['width']*.0254-.9)<.001 for b in pegs)
+
+assert sorted(round(b['centerX']*.0254,2) for b in pegs)==[-1.5,1.5]
+anchors=[b for t,i,b in rows if t=='PAD' and not b['num'] and not b['hole']]
+assert len(anchors)==4 and all(b['layerId']==1 for b in anchors)
+
+for records in (rows, read('sch/Schematic/p1.esch2')):
+ title=''
+ lands={}
+ for t,i,b in records:
+  if t=='META':title=b.get('title')
+  if title=='EFVH6R3ADA222M12E0' and t=='PAD':
+   lands[b['num']]=tuple(round(v*.0254,3) for v in (b['centerX'],b['centerY'],b['defaultPad']['width'],b['defaultPad']['height']))
+ assert lands=={'1':(5.1,0,6.5,2.3),'2':(-5.1,0,6.5,2.3)},lands

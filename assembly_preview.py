@@ -1,4 +1,4 @@
-"""Rev H native EasyEDA preview solids. Close EasyEDA before regenerating."""
+"""Rev J native EasyEDA preview solids. Close EasyEDA before regenerating."""
 from pathlib import Path
 import json
 p=Path(__file__).parent/'AARNA-v8-SMD/pcb/pcb.epcb2'
@@ -53,20 +53,22 @@ for x in (16.7,27.3):
   box(x,y,.96,.8,1.74,.05,'a7845a')
 box(22,23.35,6.4,1.9,1.2,1.03,ivory)
 box(22,23.35,3.6,1.92,2.23,.04,'99372a')
-# C1 Panasonic FT, negative stripe
+# C1 Follon EFVH6R3ADA222M12E0, negative stripe
 layer=55
-box(21.7,44,10.3,10.3,0,.6,dark,.5)
-disc(21.7,44,5,.6,9.6,metal)
-box(17.9,44,1.2,4.4,10.2,.02,dark)
-box(17.9,44,.8,.24,10.22,.02,ivory)
+box(22.5,44,13,13,0,.6,dark,.6)
+disc(22.5,44,6.25,.6,12.9,metal)
+box(17.7,44,1.3,5,13.5,.02,dark)
+box(17.7,44,.85,.24,13.52,.02,ivory)
 layer=54
 box(8.7,7.62,1.6,.8,0,.76,metal)
 box(8.7,7.62,1,.81,.02,.78,'ba905b')
-# SW7 shown OFF
-box(22,94.2,9,3.6,.3,3.5,dark,.15)
-box(22,94.2,9,3.6,3.5,.3,metal)
-box(23,97,1.5,2,1,1.7,dark)
-for x in (19.5,22,24.5):box(x,91.5,.6,2,0,.3,metal)
+# SW7 Shou Han MINI MSK12CO2, shown OFF
+box(22,93.85,5.4,3.3,.1,1.25,dark,.12)
+box(22,93.85,5.4,3.3,1.35,.15,metal)
+box(22.5,96.25,1.65,1.5,.25,.9,ivory)
+for x in (21,22,23):box(x,92.2,.35,1.15,0,.18,metal)
+for x in (19.25,24.75):
+ for y in (92.9,95.1):box(x,y,.8,.55,0,.18,metal)
 # BT1 BS-8 and installed cell
 layer=55
 box(22.9,65,23.8,15.7,0,1.2,dark,3)
