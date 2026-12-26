@@ -13,16 +13,16 @@ for t,i,b in rows:
  if t=='PAD_NET':
   _,ref,num,pad=json.loads(i)
   nets[ref,int(num)]=b['padNet']
- if t=='PAD':assert b['layerId']==1 and not b['hole']
+ if t=='PAD' and b['num']:assert b['layerId']==1 and not b['hole']
  if t=='LINE':assert b.get('netName') not in ['SYS5','VIN','BOOST','STORE']
-expected={'BT1':['CELL','GND'],'JP1':['CELL','VCC3'],'C1':['VCC3','GND'],'C2':['VCC3','GND'],'U1':['','GND','VCC3','GPIO0','','','','','']+['GPIO'+str(n) for n in range(10,15)]+['','','','']}
+expected={'BT1':['CELL','GND'],'SW7':['CELL','VCC3',''],'C1':['VCC3','GND'],'C2':['VCC3','GND'],'U1':['','GND','VCC3','GPIO0','','','','','']+['GPIO'+str(n) for n in range(10,15)]+['','','','']}
 for i,g in enumerate([10,11,12,13,14,0],1):expected['SW'+str(i)]=['GPIO'+str(g),'GND']
 assert set(parts)==set(expected),parts
 for ref,values in expected.items():
  for n,v in enumerate(values,1):assert nets[parts[ref],n]==v,(ref,n,v)
-assert len(nets)==38
+assert len(nets)==39
 pads=[(json.loads(i),b['padNet']) for t,i,b in rows if t=='PAD_NET']
-assert len(pads)==50
+assert len(pads)==51
 for n in range(1,7):
  ref=parts['SW'+str(n)]
  for num in (1,2):
@@ -35,3 +35,7 @@ assert {b['layerId'] for b in pours.values()}=={1,2}
 assert all(b['netName']=='GND' for b in pours.values())
 assert {json.loads(i)[1] for t,i,b in rows if t=='POURED' and b['pourFill']}==set(pours)
 print('SMD pad checks passed',len(parts),'components',len(pads),'pads')
+
+pegs=[b for t,i,b in rows if t=='PAD' and not b['num']]
+assert len(pegs)==2
+assert all(not b['plated'] and abs(b['hole']['width']*.0254-.9)<.001 for b in pegs)

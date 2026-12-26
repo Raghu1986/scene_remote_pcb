@@ -1,4 +1,4 @@
-"""Rev E native EasyEDA preview solids. Close EasyEDA before regenerating."""
+"""Rev H native EasyEDA preview solids. Close EasyEDA before regenerating."""
 from pathlib import Path
 import json
 p=Path(__file__).parent/'AARNA-v8-SMD/pcb/pcb.epcb2'
@@ -20,12 +20,12 @@ metal='c2c6c9'; dark='242830'; gold='e8b954'; ivory='fff4de'
 for y in (34,56,78):
  for x in (12,32):
   for dx in (-2.25,2.25):box(x+dx,y,.7,9,0,.25,metal)
-  box(x,y,6.6,6,.24,2.86,dark,.3)
-  box(x,y,6.4,5.9,3.1,.3,metal,.35)
+  box(x,y,6,6,.24,2.86,dark,.3)
+  box(x,y,5.9,5.9,3.1,.3,metal,.35)
   for dx in (-2.27,2.27):
    for dy in (-2.27,2.27):disc(x+dx,y+dy,.23,3.4,.12,dark)
   disc(x,y,1.85,3.4,.17,'53545a')
-  disc(x,y,1.65,3.57,.73,'171920')
+  disc(x,y,1.65,3.57,.93,'b82a22')
 # U1
 box(22,12.7,18,23.5,.08,1.12,'124a83',.3)
 for x in (13.45,30.55):
@@ -53,24 +53,30 @@ for x in (16.7,27.3):
   box(x,y,.96,.8,1.74,.05,'a7845a')
 box(22,23.35,6.4,1.9,1.2,1.03,ivory)
 box(22,23.35,3.6,1.92,2.23,.04,'99372a')
-# C1, C2, JP1
+# C1 Panasonic FT, negative stripe
 layer=55
-box(21.7,44,14.5,7.37,.08,1.92,'393c42',.4)
-box(27.3,44,.85,7,2,.04,ivory)
+box(21.7,44,10.3,10.3,0,.6,dark,.5)
+disc(21.7,44,5,.6,9.6,metal)
+box(17.9,44,1.2,4.4,10.2,.02,dark)
+box(17.9,44,.8,.24,10.22,.02,ivory)
 layer=54
 box(8.7,7.62,1.6,.8,0,.76,metal)
 box(8.7,7.62,1,.81,.02,.78,'ba905b')
-box(21.27,51,3.9,1.64,0,.45,metal)
-box(21.27,51,2.35,1.65,.45,.3,dark)
-# BT1 with removable cell
+# SW7 shown OFF
+box(22,94.2,9,3.6,.3,3.5,dark,.15)
+box(22,94.2,9,3.6,3.5,.3,metal)
+box(23,97,1.5,2,1,1.7,dark)
+for x in (19.5,22,24.5):box(x,91.5,.6,2,0,.3,metal)
+# BT1 BS-8 and installed cell
 layer=55
-box(22,65,29.5,3.12,0,.32,metal)
-disc(22,65,12,.32,2.95,dark)
-disc(22,65,10.65,3.27,.15,'545862')
-disc(22,65,10,3.42,.71,metal)
-disc(22,65,9.52,4.13,.07,'9ba1a6')
-disc(22,65,9.32,4.2,.06,'d3d6da')
-for y in (55.2,74.8):box(22,y,5,3.3,3.28,1.22,metal,.42)
-for w,d in [(3,.38),(.38,3)]:box(22,65,w,d,4.26,.04,'616369')
+box(22.9,65,23.8,15.7,0,1.2,dark,3)
+box(13.65,65,4.5,2.4,0,.22,gold)
+box(34.825,65,3.05,3.4,0,.22,gold)
+box(33.7,65,2.2,12,1.2,3.8,dark,.65)
+box(32.2,65,2.6,3.1,4.48,.26,gold)
+for a in (-1,1):box(14.1,65+a*6,3,3.6,1.2,3.8,dark,.5)
+disc(22,65,10,1.2,3.2,metal)
+disc(22,65,9.4,4.4,.04,'d3d6da')
+for w,d in [(3,.38),(.38,3)]:box(22,65,w,d,4.44,.04,'616369')
 p.write_text('\n'.join(lines)+'\n',encoding='utf8')
 print(n)
